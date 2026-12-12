@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCare | Student Support</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">C</div><div><b>CampusCare</b><small>STUDENT SUPPORT</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+    <button class="nav-item" data-view="new-request"><span>＋</span> New request</button>
+    <button class="nav-item" data-view="track"><span>⌕</span> Track a request</button>
+    <div class="nav-label staff-label">SUPPORT TEAM</div>
+    <button class="nav-item" data-view="staff"><span>▤</span> Staff dashboard</button>
+    <div class="sidebar-bottom"><div class="shield">✓</div><b>Your wellbeing matters</b><p>Every concern deserves to be heard. We’ll help you reach the right team.</p><span class="privacy">● Confidential support</span></div>
+    <div class="profile"><div class="avatar">S</div><div><b>Student Portal</b><small>Demo workspace</small></div><span class="dots">•••</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><span class="crumb">Workspace</span><span class="slash">/</span><b id="page-title">Overview</b></div><div class="top-actions"><span class="secure">♧ Secure student support</span><div class="avatar small">S</div></div></header>
+    <section class="content">
+      <section class="view active" id="overview">
+        <div class="welcome"><div><div class="eyebrow">YOUR CAMPUS, YOUR SUPPORT SYSTEM</div><h1>You don’t have to figure it out alone.</h1><p>Tell us what’s happening. CampusCare will help connect you with the right people.</p><button class="primary" data-go="new-request">＋ Submit a support request</button></div><div class="welcome-art"><div class="art-circle">♡</div><div class="art-card"><span>✦</span><b>We’re here for you</b><small>One request. The right support.</small></div></div></div>
+        <div class="section-head"><div><h2>Your support at a glance</h2><p>A clear view of requests and support activity.</p></div><span class="live"><i></i> LIVE OVERVIEW</span></div>
+        <div class="stats">
+          <div class="stat-card"><div class="stat-top"><span>Total requests</span><span class="stat-icon blue">▤</span></div><strong id="stat-total">—</strong><small>All requests received</small></div>
+          <div class="stat-card"><div class="stat-top"><span>Open requests</span><span class="stat-icon amber">◷</span></div><strong id="stat-open">—</strong><small>Being handled by our teams</small></div>
+          <div class="stat-card"><div class="stat-top"><span>Priority attention</span><span class="stat-icon red">⚑</span></div><strong id="stat-critical">—</strong><small>Critical requests awaiting resolution</small></div>
+          <div class="stat-card"><div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div><strong id="stat-resolved">—</strong><small>Requests successfully closed</small></div>
+        </div>
+        <div class="section-head table-heading"><div><h2>Recent support requests</h2><p>Follow the progress of your submitted concerns.</p></div><button class="text-button" data-go="staff">View all requests →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>REQUEST ID</th><th>STUDENT</th><th>CATEGORY</th><th>ASSIGNED TEAM</th><th>PRIORITY</th><th>STATUS</th></tr></thead><tbody id="recent-body"></tbody></table></div>
+        <div class="note"><span>ⓘ</span><div><b>Need immediate help?</b><p>If you or someone else is in immediate danger, contact your campus emergency team or local emergency services now. This demo portal is not an emergency response service.</p></div></div>
+      </section>
+
+      <section class="view" id="new-request">
+        <div class="page-intro"><div class="eyebrow">WE’RE LISTENING</div><h1>Submit a support request</h1><p>Share only what you feel comfortable sharing. Your request will be directed to the relevant support team.</p></div>
+        <div class="form-layout"><form id="request-form" class="panel">
+          <div class="panel-title"><div class="step">01</div><div><h2>About you</h2><p>So the support team can contact you.</p></div></div>
+          <div class="field-grid"><label>Full name <input name="student_name" placeholder="Enter your name" required></label><label>Student email <input name="student_email" type="email" placeholder="you@college.edu" required></label></div>
+          <div class="panel-title spaced"><div class="step">02</div><div><h2>Tell us what’s going on</h2><p>Choose the closest category for your concern.</p></div></div>
+          <label>What do you need support with? <select name="category" required><option value="">Select a category</option><option>Academic</option><option>Emotional / Personal</option><option>Financial</option><option>Bullying / Harassment / Safety</option><option>Hostel / Accommodation</option><option>Other</option></select></label>
+          <label>Describe your concern <textarea name="description" rows="5" placeholder="Tell us a little about the situation..." required></textarea></label>
+          <div class="panel-title spaced"><div class="step">03</div><div><h2>How urgent is it?</h2><p>Select the level that best describes your situation.</p></div></div>
+          <div class="urgency-options">
+            <label class="urgency"><input type="radio" name="urgency" value="Normal" checked><span><b class="dot normal"></b><strong>Normal</strong><small>General guidance or support</small></span></label>
+            <label class="urgency"><input type="radio" name="urgency" value="High"><span><b class="dot high"></b><strong>High</strong><small>Serious academic or personal difficulty</small></span></label>
+            <label class="urgency"><input type="radio" name="urgency" value="Critical"><span><b class="dot critical"></b><strong>Critical</strong><small>Immediate safety concern – human attention needed</small></span></label>
+          </div>
+          <div class="checks"><label><input type="checkbox" name="confidential" checked> Keep this request confidential</label><label><input type="checkbox" name="personal_assistance"> I would like personal assistance</label></div>
+          <div class="form-footer"><span>🔒 Your information is handled with care.</span><button class="primary" type="submit">Submit request →</button></div>
+          <div id="form-message" class="message" role="status"></div>
+        </form>
+        <aside class="side-info"><div class="side-info-icon">✧</div><h3>What happens next?</h3><ol><li><b>We receive your request</b><small>Your support case is created.</small></li><li><b>We find the right team</b><small>Your category guides the assignment.</small></li><li><b>A person follows up</b><small>Staff review and contact you.</small></li><li><b>You stay informed</b><small>Track progress until resolution.</small></li></ol><div class="privacy-box">♧ <span><b>Your privacy matters</b><small>Only relevant support staff should access your request.</small></span></div></aside></div>
+      </section>
+
+      <section class="view" id="track">
+        <div class="page-intro"><div class="eyebrow">STAY IN THE LOOP</div><h1>Track your request</h1><p>Enter the request ID you received after submitting your concern.</p></div>
+        <div class="track-search panel"><label>Request ID<input id="track-id" placeholder="e.g. CC-A1B2C3D"></label><button class="primary" id="track-button">Track request →</button></div>
+        <div id="track-result"></div>
+      </section>
+
+      <section class="view" id="staff">
+        <div class="page-intro"><div class="eyebrow">STAFF WORKSPACE · DEMO</div><h1>Support team dashboard</h1><p>Review incoming requests, correct routing when needed, and keep students updated.</p></div>
+        <div class="staff-banner"><span>⚑</span><div><b>Human review is always part of the process.</b><p>Routing is a starting point. Staff can change the assigned team and update each case.</p></div></div>
+        <div class="staff-filters"><input id="staff-search" placeholder="Search ticket, student or category..."><select id="status-filter"><option value="">All statuses</option><option>Submitted</option><option>Assigned</option><option>Under review</option><option>Follow-up scheduled</option><option>Resolved</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>STUDENT</th><th>CONCERN</th><th>TEAM</th><th>URGENCY</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="staff-body"></tbody></table></div>
+        <div id="staff-detail" class="panel detail-panel hidden"></div>
+      </section>
+    </section>
+    <footer>CampusCare prototype · Student support made easier <span>Built for a university support workflow</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

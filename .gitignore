@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.venv/
+campuscare.db
+.env
